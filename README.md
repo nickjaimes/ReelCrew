@@ -65,9 +65,14 @@ The package lives in [`reelcrew/`](reelcrew/):
 |---|---|
 | [`reelcrew/core.py`](reelcrew/core.py) | Shot / Project dataclasses, budget ledger, agent protocol, shared Context |
 | [`reelcrew/orchestrator.py`](reelcrew/orchestrator.py) | The Producer — phase order, per-shot parallel production, retry loop |
-| [`reelcrew/agents.py`](reelcrew/agents.py) | The text-only agents: Director, Storyboarder, ArtDirector, DP |
-| [`reelcrew/tools.py`](reelcrew/tools.py) | Provider adapters (image / video / TTS / music protocols) + the FFmpeg renderer |
-| [`reelcrew/critic.py`](reelcrew/critic.py) | The Critic — per-shot verdicts with patchable revisions, final-film review |
+| [`reelcrew/agents/`](reelcrew/agents/) | The agents package: Director, ArtDirector, DP (`__init__.py`), the validated Storyboarder (`storyboarder.py`), the Critic (`critic.py`) |
+| [`reelcrew/tools.py`](reelcrew/tools.py) | Provider adapter protocols (image / video / TTS / music) + the original FFmpeg renderer sketch |
+| [`reelcrew/critic_rubric.py`](reelcrew/critic_rubric.py) | The Critic's rubric — weighted dimensions, hard gates, pass / near-miss thresholds |
+| [`reelcrew/prompts/`](reelcrew/prompts/) | Prompt library: the constrained Storyboarder prompt + schema builder, the Critic scoring prompt |
+| [`reelcrew/adapters/`](reelcrew/adapters/) | Real provider adapters: Veo 3, Kling 4.0, Runway Gen-4 Turbo, ElevenLabs v3, Suno v6, FFmpeg render |
+| [`reelcrew/run.py`](reelcrew/run.py) | Runnable entrypoint wiring Project, Context, agents, and the Orchestrator |
+| [`docs/IMPLEMENTATION.md`](docs/IMPLEMENTATION.md) | The implementation packages: package map, cost & latency budget, rubric design notes, what is still stubbed |
+| [`examples/storyboard-example.json`](examples/storyboard-example.json) | A worked storyboard example — what good Storyboarder output looks like |
 
 ---
 
